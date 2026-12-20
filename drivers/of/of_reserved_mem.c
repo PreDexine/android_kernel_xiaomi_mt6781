@@ -343,6 +343,15 @@ int of_reserved_mem_device_init_by_idx(struct device *dev,
 	if (!rmem || !rmem->ops || !rmem->ops->device_init)
 		return -EINVAL;
 
+	mutex_lock(&of_rmem_assigned_device_mutex);
+	list_for_each_entry(rd, &of_rmem_assigned_device_list, list) {
+		if (rd->dev == dev && rd->rmem == rmem) {
+			mutex_unlock(&of_rmem_assigned_device_mutex);
+			return 0;
+		}
+	}
+	mutex_unlock(&of_rmem_assigned_device_mutex);
+
 	rd = kmalloc(sizeof(struct rmem_assigned_device), GFP_KERNEL);
 	if (!rd)
 		return -ENOMEM;
