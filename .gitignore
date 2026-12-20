@@ -134,3 +134,7 @@ all.config
 
 # Other
 !drivers/input/touchscreen/mediatek/ft3418_i2c/include/firmware/fw_sample.i
+/out/
+/clang/
+/anykernel/
+build.sh
