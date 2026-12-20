@@ -7165,6 +7165,7 @@ void kalWowProcess(IN struct GLUE_INFO *prGlueInfo,
 		rCmdWowlanParam.u2FilterFlag = WOWLAN_FF_DROP_ALL |
 				       WOWLAN_FF_SEND_MAGIC_TO_HOST |
 				       WOWLAN_FF_ALLOW_1X |
+					   WOWLAN_FF_ALLOW_ARP |
 				       WOWLAN_FF_ALLOW_ARP_REQ2ME;
 	} else {
 		rCmdWowlanParam.ucCmd = PM_WOWLAN_REQ_STOP;
