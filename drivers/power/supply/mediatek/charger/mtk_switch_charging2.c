@@ -410,7 +410,7 @@ static void swchg_select_charging_current_limit(struct charger_manager *info)
 			if (ret) {
 				pr_err("get mtbf current failed!!\n");
 			} else {
-					pr_err("mtbf current limit is %d\n", val.intval);
+					pr_debug("mtbf current limit is %d\n", val.intval);
 
 					if (val.intval >= 1500) {
 						pdata->charging_current_limit = 1500000;
@@ -420,18 +420,18 @@ static void swchg_select_charging_current_limit(struct charger_manager *info)
 					ret = charger_dev_is_powerpath_enabled(info->chg1_dev, &is_powerpath_en);
 					if (ret < 0)
 					{
-						chr_err("%s: mtbf get is power path enabled failed\n", __func__);
+						chr_debug("%s: mtbf get is power path enabled failed\n", __func__);
 					}
 
 					is_chg_suspend = charger_manager_is_input_suspend();
 
-					chr_err("%s: mtbf before is_powerpath_en = %d, is_chg_suspend = %d\n", __func__, is_powerpath_en, is_chg_suspend);
+					chr_debug("%s: mtbf before is_powerpath_en = %d, is_chg_suspend = %d\n", __func__, is_powerpath_en, is_chg_suspend);
 
 					if(0 == is_chg_suspend)
 					{
 						charger_dev_enable_powerpath(info->chg1_dev, true); //charging status: force open power path
 					}
-					chr_err("%s: mtbf after is_powerpath_en = %d, is_chg_suspend = %d\n", __func__, is_powerpath_en, is_chg_suspend);
+					chr_debug("%s: mtbf after is_powerpath_en = %d, is_chg_suspend = %d\n", __func__, is_powerpath_en, is_chg_suspend);
 			}
 		} else {
 			pr_err("mtbf usb_psy not found\n");
@@ -450,14 +450,14 @@ done:
 	ret = charger_dev_is_powerpath_enabled(info->chg1_dev, &is_powerpath_en);
 	if (ret < 0)
 	{
-		chr_err("%s: mtbf get is power path enabled failed\n", __func__);
+		chr_debug("%s: mtbf get is power path enabled failed\n", __func__);
 	}
 
 	is_chg_suspend = charger_manager_is_input_suspend();
 
-	chr_err("%s: mtbf is_powerpath_en = %d, is_chg_suspend = %d\n", __func__, is_powerpath_en, is_chg_suspend);
+	chr_debug("%s: mtbf is_powerpath_en = %d, is_chg_suspend = %d\n", __func__, is_powerpath_en, is_chg_suspend);
 
-	chr_err("%s force:%d thermal:%d,%d setting:%d %d type:%d usb_unlimited:%d usbif:%d usbsm:%d aicl:%d atm:%d iclmin:%d fccmin:%d\n",
+	chr_debug("%s force:%d thermal:%d,%d setting:%d %d type:%d usb_unlimited:%d usbif:%d usbsm:%d aicl:%d atm:%d iclmin:%d fccmin:%d\n",
 		__func__,
 		_uA_to_mA(pdata->force_charging_current),
 		_uA_to_mA(pdata->thermal_input_current_limit),

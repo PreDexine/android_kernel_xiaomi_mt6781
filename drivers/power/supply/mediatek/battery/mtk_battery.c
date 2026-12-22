@@ -903,7 +903,7 @@ static int battery_psy_get_property(struct power_supply *psy,
 		input_suspend = charger_manager_is_input_suspend();
 		usb_psy = power_supply_get_by_name("usb");
 		if(!usb_psy){
-			pr_err("usb_psy is NULL!\n");
+			pr_debug("usb_psy is NULL!\n");
 			return 0;
 		}
 		power_supply_get_property(usb_psy,
@@ -2391,7 +2391,7 @@ int force_get_tbat_internal(bool update)
 	if(set_temp_enabled == 1)
 		bat_temperature_val = charger_manager_get_prop_set_temp_num();
 	//bat_temperature_val = 400;
-	bm_err("[force_get_tbat][err] bat_temperature_val:%d , set_temp_enabled :%d\n",bat_temperature_val,set_temp_enabled);
+	bm_debug("[force_get_tbat] bat_temperature_val:%d , set_temp_enabled :%d\n",bat_temperature_val,set_temp_enabled);
 	gm.tbat_precise = bat_temperature_val;
 
 	return bat_temperature_val / 10;

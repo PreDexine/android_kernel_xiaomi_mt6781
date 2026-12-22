@@ -631,7 +631,7 @@ static int mt_usb_get_property(struct power_supply *psy,
 				val->intval = POWER_SUPPLY_TYPE_UNKNOWN;
 			}
 		}
-		pr_err("%s  %d  POWER_SUPPLY_PROP_REAL_TYPE: mtk_chg->chg_type=%d pd_active=%d real_type=%d\n", __func__, __LINE__, mtk_chg->chg_type, mtk_chg->cti->pd_active, val->intval);
+		pr_debug("%s  %d  POWER_SUPPLY_PROP_REAL_TYPE: mtk_chg->chg_type=%d pd_active=%d real_type=%d\n", __func__, __LINE__, mtk_chg->chg_type, mtk_chg->cti->pd_active, val->intval);
 		break;
 #ifdef CONFIG_XMUSB350_DET_CHG
 	case POWER_SUPPLY_PROP_HVDCP3_TYPE:

@@ -426,7 +426,7 @@ int bq2589x_adc_read_vbus_volt(struct bq2589x *bq)
 		dev_err(bq->dev, "read vbus voltage failed :%d\n", ret);
 		return ret;
 	} else{
-		pr_err("hao: val=0x%.2x\n", val);
+		pr_debug("hao: val=0x%.2x\n", val);
 		volt = BQ2589X_VBUSV_BASE + ((val & BQ2589X_VBUSV_MASK) >> BQ2589X_VBUSV_SHIFT) * BQ2589X_VBUSV_LSB ;
 		if (BQ2589X_VBUSV_BASE == volt) {
 			msleep(3500);
@@ -1256,7 +1256,7 @@ static void bq2589x_dump_regs(struct bq2589x *bq)
 	for (addr = 0x0; addr <= 0x14; addr++) {
 		ret = bq2589x_read_byte(bq, addr, &val);
 		if (ret == 0)
-			pr_err("Reg[%.2x] = 0x%.2x\n", addr, val);
+			pr_debug("Reg[%.2x] = 0x%.2x\n", addr, val);
 	}
 }
 
@@ -1329,7 +1329,7 @@ static int bq2589x_charging(struct charger_device *chg_dev, bool enable)
 	else
 		ret = bq2589x_disable_charger(bq);
 
-	pr_err("%s charger %s\n", enable ? "enable" : "disable",
+	pr_debug("%s charger %s\n", enable ? "enable" : "disable",
 	       !ret ? "successfully" : "failed");
 
 	ret = bq2589x_read_byte(bq, BQ2589X_REG_03, &val);
@@ -1667,7 +1667,7 @@ static int bq2589x_get_vbus(struct charger_device *chg_dev, u32 *vbus)
 
 	bq2589x_adc_start(bq, 1);
 	*vbus = bq2589x_adc_read_vbus_volt(bq);
-	pr_err("%s: vbus = %d\n", __func__, *vbus);
+	pr_debug("%s: vbus = %d\n", __func__, *vbus);
 	if(*vbus < 0)
 		return *vbus;
 
@@ -1680,7 +1680,7 @@ static int bq2589x_get_ibus(struct charger_device *chg_dev, u32 *ibus)
 
 	bq2589x_adc_start(bq, 1);
 	*ibus = bq2589x_adc_read_charge_current(bq);
-	pr_err("%s: ibus = %d\n", __func__, *ibus);
+	pr_debug("%s: ibus = %d\n", __func__, *ibus);
 	if(*ibus < 0)
 		return *ibus;
 

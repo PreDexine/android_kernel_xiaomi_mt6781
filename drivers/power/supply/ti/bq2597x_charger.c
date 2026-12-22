@@ -190,10 +190,7 @@ do {											\
 		printk(KERN_DEBUG "[bq2597x-STANDALONE]:%s:" fmt, __func__, ##__VA_ARGS__);\
 } while (0);
 
-#undef bq_info
-#define bq_info  bq_err
-#undef bq_debug
-#define bq_debug  bq_err
+#define bq_debug  bq_dbg
 
 enum hvdcp3_type {
 	HVDCP3_NONE = 0,
@@ -1576,7 +1573,7 @@ int bq2597x_get_battery_voltage(void)
 	}
 
 	if (!bq->charge_enabled){
-		bq_err("bq->charge_enabled: %d, needn't get battery voltage for pump!\n",
+		bq_debug("bq->charge_enabled: %d, needn't get battery voltage for pump!\n",
 				bq->charge_enabled);
 		return -EINVAL;
 	}
