@@ -3981,6 +3981,12 @@ int hif_thread(void *data)
 				/* Should stop now... skip pending interrupt */
 				DBGLOG(INIT, INFO,
 				       "ignore pending interrupt\n");
+#if defined(CONFIG_ANDROID) && (CFG_ENABLE_WAKE_LOCK)
+				if (KAL_WAKE_LOCK_ACTIVE(prAdapter,
+							 prGlueInfo->rIntrWakeLock))
+					KAL_WAKE_UNLOCK(prAdapter,
+							prGlueInfo->rIntrWakeLock);
+#endif
 			} else {
 				/* DBGLOG(INIT, INFO, ("HIF Interrupt!\n")); */
 				prGlueInfo->TaskIsrCnt++;
