@@ -1543,13 +1543,13 @@ void wlanIST(IN struct ADAPTER *prAdapter, bool fgEnInt)
 			DBGLOG(REQ, INFO, "Fail: nicProcessIST! status [%x]\n",
 			       u4Status);
 		}
-#if defined(CONFIG_ANDROID) && (CFG_ENABLE_WAKE_LOCK)
-		if (KAL_WAKE_LOCK_ACTIVE(prAdapter,
-					 prAdapter->prGlueInfo->rIntrWakeLock))
-			KAL_WAKE_UNLOCK(prAdapter,
-					prAdapter->prGlueInfo->rIntrWakeLock);
-#endif
 	}
+#if defined(CONFIG_ANDROID) && (CFG_ENABLE_WAKE_LOCK)
+	if (KAL_WAKE_LOCK_ACTIVE(prAdapter,
+				 prAdapter->prGlueInfo->rIntrWakeLock))
+		KAL_WAKE_UNLOCK(prAdapter,
+				prAdapter->prGlueInfo->rIntrWakeLock);
+#endif
 
 	if (fgEnInt)
 		nicEnableInterrupt(prAdapter);
@@ -7515,7 +7515,7 @@ void wlanInitFeatureOption(IN struct ADAPTER *prAdapter)
 	prWifiVar->ucWowOnMdtim = (uint8_t) wlanCfgGetUint32(
 					prAdapter, "WowOnMdtim", 1);
 	prWifiVar->ucWowOffMdtim = (uint8_t) wlanCfgGetUint32(
-					prAdapter, "WowOffMdtim", 3);
+					prAdapter, "WowOffMdtim", 1);
 
 #if CFG_WOW_SUPPORT
 	prAdapter->rWowCtrl.fgWowEnable = (uint8_t) wlanCfgGetUint32(
