@@ -89,6 +89,8 @@ int ccci_modem_resume(struct platform_device *dev);
 int ccci_modem_pm_suspend(struct device *device);
 int ccci_modem_pm_resume(struct device *device);
 int ccci_modem_pm_restore_noirq(struct device *device);
+int ccci_modem_suspend_noirq(struct device *dev);
+int ccci_modem_resume_noirq(struct device *dev);
 void md_cd_lock_modem_clock_src(int locked);
 int md_cd_vcore_config(unsigned int md_id, unsigned int hold_req);
 
