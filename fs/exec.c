@@ -1747,12 +1747,13 @@ static int __do_execve_file(int fd, struct filename *filename,
 	struct files_struct *displaced;
 	int retval;
 
-	#ifdef CONFIG_KSU_MANUAL_HOOK
-		ksu_handle_execveat(&fd, &filename, &argv, &envp, &flags);
-	#endif
-
 	if (IS_ERR(filename))
 		return PTR_ERR(filename);
+
+	#ifdef CONFIG_KSU_MANUAL_HOOK
+		if (filename)
+			ksu_handle_execveat(&fd, &filename, &argv, &envp, &flags);
+	#endif
 
 	/*
 	 * We move the actual failure in case of RLIMIT_NPROC excess from
@@ -1879,11 +1880,9 @@ static int __do_execve_file(int fd, struct filename *filename,
 	task_numa_free(current, false);
 	free_bprm(bprm);
 	kfree(pathbuf);
-	if (filename)
-		putname(filename);
 	if (displaced)
 		put_files_struct(displaced);
-	return retval;
+	goto out_ret;
 
 out:
 	if (bprm->mm) {
@@ -1904,7 +1903,8 @@ out_files:
 		reset_files_struct(displaced);
 out_ret:
 	#ifdef CONFIG_KSU_MANUAL_HOOK
-		ksu_handle_post_execveat(&fd, &filename, &argv, &envp, &flags, &retval);
+		if (filename)
+			ksu_handle_post_execveat(&fd, &filename, &argv, &envp, &flags, &retval);
 	#endif
 	if (filename)
 		putname(filename);
